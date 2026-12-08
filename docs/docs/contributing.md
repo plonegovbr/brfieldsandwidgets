@@ -21,7 +21,9 @@ The repository is a monorepo holding the packages and this documentation.
 | `packages/brwidgets/` | `@plonegovbr/brwidgets`: formatting, validators and translated messages, shared by the widgets |
 | `backend/` | `demo`, the Plone project to develop and try `plonegovbr.brfields` |
 | `volto/` | The Volto project to develop and try `@plonegovbr/volto-brwidgets` |
+| `volto/packages/demo/` | `demo`, the Volto add-on of that project: it installs `@plonegovbr/volto-brwidgets`, and configures the site `volto` |
 | `aurora/` | The Plone Aurora app to develop and try `@plonegovbr/aurora-brwidgets` |
+| `aurora/packages/demo/` | `demo`, the Plone Aurora add-on of that app: it installs `@plonegovbr/aurora-brwidgets`, and configures the site `aurora` |
 | `docs/` | This documentation |
 
 Report problems and propose changes on [GitHub](https://github.com/plonegovbr/brfieldsandwidgets).

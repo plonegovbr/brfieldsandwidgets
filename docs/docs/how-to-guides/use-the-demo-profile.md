@@ -50,3 +50,16 @@ DELETE_EXISTING=1 make create-site
 Each site has the `DemoContent` content type, and an item named **Exemplo** at its root.
 
 See {doc}`/reference/profiles` for everything the profiles apply.
+
+## The frontends of the demo sites
+
+Each frontend app has a `demo` add-on of its own, in its `packages/demo` folder, which plays the part `demo` plays in the backend.
+It installs the widgets add-on, which its `addons` lists, and holds the configuration of the demo site.
+
+| App | Add-on | Installs | Configures |
+|---|---|---|---|
+| `volto/` | `volto/packages/demo` | `@plonegovbr/volto-brwidgets` | The build includes the translations of Brazilian Portuguese and English only. |
+| `aurora/` | `aurora/packages/demo` | `@plonegovbr/aurora-brwidgets` | The interface is in Brazilian Portuguese for a browser that asks for it, and in English otherwise. |
+
+The apps register only `demo`, in `volto/volto.config.js` and `aurora/registry.config.ts`.
+They aren't published.

@@ -18,12 +18,12 @@
     "build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build",
     "build:deps": "pnpm --filter @plone/registry --filter @plone/components --filter @plonegovbr/brwidgets build",
     "i18n": "pnpm --filter @plonegovbr/volto-brwidgets i18n && pnpm --filter @plonegovbr/brwidgets i18n:volto && VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto i18n",
-    "test": "pnpm --filter @plonegovbr/brwidgets test --run && pnpm --filter @plonegovbr/volto-brwidgets exec vitest",
-    "typecheck": "pnpm --filter @plonegovbr/brwidgets --filter @plonegovbr/volto-brwidgets typecheck",
-    "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 '../packages/{brwidgets,volto-brwidgets}/src/**/*.{js,jsx,ts,tsx}'",
-    "lint:fix": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --fix '../packages/{brwidgets,volto-brwidgets}/src/**/*.{js,jsx,ts,tsx}'",
-    "prettier": "prettier --check '../packages/{brwidgets,volto-brwidgets}/src/**/*.{js,jsx,ts,tsx}'",
-    "prettier:fix": "prettier --write '../packages/{brwidgets,volto-brwidgets}/src/**/*.{js,jsx,ts,tsx}' ",
+    "test": "pnpm --filter @plonegovbr/brwidgets test --run && pnpm --filter demo test --run && pnpm --filter @plonegovbr/volto-brwidgets exec vitest",
+    "typecheck": "pnpm --filter @plonegovbr/brwidgets --filter @plonegovbr/volto-brwidgets typecheck && pnpm --filter demo exec tsc --noEmit",
+    "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 '../packages/{brwidgets,volto-brwidgets}/src/**/*.{js,jsx,ts,tsx}' 'packages/demo/src/**/*.{js,jsx,ts,tsx}'",
+    "lint:fix": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --fix '../packages/{brwidgets,volto-brwidgets}/src/**/*.{js,jsx,ts,tsx}' 'packages/demo/src/**/*.{js,jsx,ts,tsx}'",
+    "prettier": "prettier --check '../packages/{brwidgets,volto-brwidgets}/src/**/*.{js,jsx,ts,tsx}' 'packages/demo/src/**/*.{js,jsx,ts,tsx}'",
+    "prettier:fix": "prettier --write '../packages/{brwidgets,volto-brwidgets}/src/**/*.{js,jsx,ts,tsx}' 'packages/demo/src/**/*.{js,jsx,ts,tsx}' ",
     "stylelint": "stylelint --config .stylelintrc '../packages/volto-brwidgets/src/**/*.{css,scss,less}' --allow-empty-input",
     "stylelint:fix": "stylelint --config .stylelintrc '../packages/volto-brwidgets/src/**/*.{css,scss,less}' --fix --allow-empty-input",
     "dry-release": "pnpm --filter @plonegovbr/volto-brwidgets dry-release",
@@ -34,9 +34,10 @@
     "storybook-build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build-storybook -c $(pwd)/.storybook"
   },
   "dependencies": {
-    "@plone/volto": "workspace:*",
     "@plone/registry": "workspace:*",
-    "@plonegovbr/volto-brwidgets": "workspace:*"
+    "@plone/volto": "workspace:*",
+    "@plonegovbr/volto-brwidgets": "workspace:*",
+    "demo": "workspace:*"
   },
   "devDependencies": {
     "mrs-developer": "^2.2.0"

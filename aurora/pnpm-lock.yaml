@@ -304,6 +304,9 @@ importers:
       '@plonegovbr/aurora-brwidgets':
         specifier: workspace:*
         version: link:../packages/aurora-brwidgets
+      demo:
+        specifier: workspace:*
+        version: link:packages/demo
       react:
         specifier: ^19.2.7
         version: 19.3.1
@@ -460,6 +463,25 @@ importers:
       vitest:
         specifier: ^3.1.2
         version: 3.2.7(@types/debug@4.1.13)(@types/node@26.6.11)(jiti@2.7.0)(jsdom@28.1.0(supports-color@7.2.0))(lightningcss@1.33.0)(supports-color@7.2.0)(yaml@2.9.1)
+
+  packages/demo:
+    dependencies:
+      '@plonegovbr/aurora-brwidgets':
+        specifier: workspace:*
+        version: link:../../../packages/aurora-brwidgets
+    devDependencies:
+      '@plone/registry':
+        specifier: 'catalog:'
+        version: 4.0.0-alpha.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@plone/types':
+        specifier: 'catalog:'
+        version: 3.0.0-alpha.15(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      typescript:
+        specifier: ^5.9.2
+        version: 5.9.3
+      vitest:
+        specifier: ^4.1.0
+        version: 4.1.12(@types/node@26.6.11)(jsdom@28.1.0(supports-color@7.2.0))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
 packages:
 

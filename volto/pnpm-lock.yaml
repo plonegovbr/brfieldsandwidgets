@@ -119,6 +119,9 @@ importers:
       '@plonegovbr/volto-brwidgets':
         specifier: workspace:*
         version: link:../packages/volto-brwidgets
+      demo:
+        specifier: workspace:*
+        version: link:packages/demo
     devDependencies:
       mrs-developer:
         specifier: ^2.2.0
@@ -1415,6 +1418,25 @@ importers:
       release-it:
         specifier: 'catalog:'
         version: 20.2.1(@types/node@24.19.2)(magicast@0.3.5)
+
+  packages/demo:
+    dependencies:
+      '@plonegovbr/volto-brwidgets':
+        specifier: workspace:*
+        version: link:../../../packages/volto-brwidgets
+    devDependencies:
+      '@plone/registry':
+        specifier: workspace:*
+        version: link:../../core/packages/registry
+      '@plone/types':
+        specifier: workspace:*
+        version: link:../../core/packages/types
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+      vitest:
+        specifier: ^3.1.2
+        version: 3.2.7(@types/debug@4.1.12)(@types/node@24.19.2)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@28.1.0(@noble/hashes@1.8.0))(less@3.13.1)(lightningcss@1.32.0)(sass@1.85.0)(terser@5.46.0)(yaml@2.7.0)
 
 packages:
 
