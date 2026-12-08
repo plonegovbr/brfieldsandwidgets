@@ -147,3 +147,26 @@ Every change carries a news fragment, in the folder of the part it changes.
 
 Name a fragment after its issue, as `42.bugfix`, or with a short slug, as `+new-field.feature`.
 Its type is one of `breaking`, `feature`, `bugfix`, `internal`, `documentation`, or `tests`.
+
+## Releases
+
+The four packages are released together, with one version.
+`repoplone release` bumps the versions, builds the changelogs, tags the release, and creates it on GitHub.
+It uploads nothing itself: publishing the GitHub release starts the `Release` workflow, `.github/workflows/release.yml`.
+
+That workflow publishes `plonegovbr.brfields` to PyPI, and the three Node packages to npm, `@plonegovbr/brwidgets` first, since both add-ons depend on it.
+A pre-release goes to the npm dist-tag named after it, as `beta` for `1.0.0-beta.2`, and a final release to `latest`.
+
+Both registries use trusted publishing, so the repository stores no token.
+Each package needs a trusted publisher on its registry with these values:
+
+| Setting | Value |
+|---|---|
+| Repository | `plonegovbr/brfieldsandwidgets` |
+| Workflow | `release.yml` |
+| Environment | `release` |
+
+npm checks the publisher against `release.yml` even for the packages that `release-npm.yml` publishes.
+
+If publishing fails, run the `Release` workflow by hand from `main`, with the release's tag.
+It skips the versions already on a registry.

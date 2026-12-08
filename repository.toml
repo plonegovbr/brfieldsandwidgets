@@ -40,7 +40,8 @@ towncrier.settings = "packages/plonegovbr-brfields/pyproject.toml"
 components = ["backend"]
 
 [package.publishing]
-mode = "local"
+# Use trusted publishing for this package
+mode = "trusted"
 
 [[package]]
 type = "node-volto"
@@ -52,7 +53,8 @@ towncrier.settings = "packages/volto-brwidgets/towncrier.toml"
 components = ["volto"]
 
 [package.publishing]
-mode = "local"
+# Use trusted publishing for this package
+mode = "trusted"
 
 [[package]]
 type = "node-aurora"
@@ -64,7 +66,8 @@ towncrier.settings = "packages/aurora-brwidgets/towncrier.toml"
 components = ["aurora"]
 
 [package.publishing]
-mode = "local"
+# Use trusted publishing for this package
+mode = "trusted"
 
 # Keep this package after the add-ons: repoplone makes the first package of
 # each family its primary package.
@@ -78,7 +81,8 @@ towncrier.settings = "packages/brwidgets/towncrier.toml"
 components = ["volto", "aurora"]
 
 [package.publishing]
-mode = "local"
+# Use trusted publishing for this package
+mode = "trusted"
 
 [cookieplone]
 template = "monorepo_addon"
