@@ -3,7 +3,7 @@
 <!-- towncrier release notes start -->
 ## 1.0.0b1 (2026-10-23)
 
-### Backend
+### plonegovbr.brfields
 
 
 #### Breaking changes:
@@ -27,7 +27,7 @@
 
 
 
-### Frontend
+### @plonegovbr/volto-brwidgets
 
 
 #### Feature
@@ -69,37 +69,37 @@
 
 ## 1.0.0a3 (2025-03-14)
 
-### Backend
+### plonegovbr.brfields
 
 
 #### Bug fixes:
 
-- Fix declaration of namespace package (plonegovbr) @ericof 
+- Fix declaration of namespace package (plonegovbr) @ericof
 
 
 
-### Frontend
+### @plonegovbr/volto-brwidgets
 
 No significant changes.
 
 
 ## 1.0.0a2 (2025-03-10)
 
-### Backend
+### plonegovbr.brfields
 
 No significant changes
 
-### Frontend
+### @plonegovbr/volto-brwidgets
 
 #### Internal
 
-- Fix versioning for frontend package. @ericof
+- Fix versioning for @plonegovbr/volto-brwidgets package. @ericof
 
 
 
 ## 1.0.0a1 (2025-03-10)
 
-### Backend
+### plonegovbr.brfields
 
 
 #### New features:
@@ -108,7 +108,7 @@ No significant changes
 
 
 
-### Frontend
+### @plonegovbr/volto-brwidgets
 
 #### Feature
 

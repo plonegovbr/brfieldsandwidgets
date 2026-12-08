@@ -15,8 +15,10 @@ The repository is a monorepo holding both packages and this documentation.
 
 | Path | Holds |
 |---|---|
-| `backend/` | `plonegovbr.brfields` |
-| `frontend/packages/volto-brwidgets/` | `@plonegovbr/volto-brwidgets` |
+| `packages/plonegovbr-brfields/` | `plonegovbr.brfields` |
+| `packages/volto-brwidgets/` | `@plonegovbr/volto-brwidgets` |
+| `backend/` | `demo`, the Plone project to develop and try `plonegovbr.brfields` |
+| `volto/` | The Volto project to develop and try `@plonegovbr/volto-brwidgets` |
 | `docs/` | This documentation |
 
 Report problems and propose changes on [GitHub](https://github.com/plonegovbr/brfieldsandwidgets).
@@ -31,7 +33,8 @@ Install both packages from the repository root.
 make install
 ```
 
-The backend's installation also creates a site with the demo profile applied.
+The backend's installation also creates the Plone site `volto`, with the example content of the demo project.
+The virtual environment is in `.venv`, at the repository root.
 
 ## Run
 
@@ -41,10 +44,10 @@ Start the backend at `http://localhost:8080`.
 make backend-start
 ```
 
-In a second terminal, start the frontend at `http://localhost:3000`.
+In a second terminal, start the Volto frontend at `http://localhost:3000`.
 
 ```shell
-make frontend-start
+make volto-start
 ```
 
 Log in with the username `admin` and the password `admin`.
@@ -61,10 +64,10 @@ Or run one of them.
 
 ```shell
 make backend-test
-make frontend-test
+make volto-test
 ```
 
-To see the backend's test coverage, run the following commands.
+To see the test coverage of `plonegovbr.brfields`, run the following commands.
 
 ```shell
 cd backend
@@ -114,8 +117,8 @@ Every change carries a news fragment, in the folder of the part it changes.
 | Part | Folder |
 |---|---|
 | The repository | `news/` |
-| `plonegovbr.brfields` | `backend/news/` |
-| `@plonegovbr/volto-brwidgets` | `frontend/packages/volto-brwidgets/news/` |
+| `plonegovbr.brfields` | `packages/plonegovbr-brfields/news/` |
+| `@plonegovbr/volto-brwidgets` | `packages/volto-brwidgets/news/` |
 
 Name a fragment after its issue, as `42.bugfix`, or with a short slug, as `+new-field.feature`.
 Its type is one of `breaking`, `feature`, `bugfix`, `internal`, `documentation`, or `tests`.

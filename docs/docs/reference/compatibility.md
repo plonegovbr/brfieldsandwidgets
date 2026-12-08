@@ -49,5 +49,5 @@ Code analysis, type checks, internationalization checks, and unit tests for the 
 ## Changelogs
 
 -   [Repository changelog](https://github.com/plonegovbr/brfieldsandwidgets/blob/main/CHANGELOG.md).
--   [`plonegovbr.brfields` changelog](https://github.com/plonegovbr/brfieldsandwidgets/blob/main/backend/CHANGELOG.md).
--   [`@plonegovbr/volto-brwidgets` changelog](https://github.com/plonegovbr/brfieldsandwidgets/blob/main/frontend/packages/volto-brwidgets/CHANGELOG.md).
+-   [`plonegovbr.brfields` changelog](https://github.com/plonegovbr/brfieldsandwidgets/blob/main/packages/plonegovbr-brfields/CHANGELOG.md).
+-   [`@plonegovbr/volto-brwidgets` changelog](https://github.com/plonegovbr/brfieldsandwidgets/blob/main/packages/volto-brwidgets/CHANGELOG.md).

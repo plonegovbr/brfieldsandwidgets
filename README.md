@@ -26,8 +26,8 @@ The Volto widgets format each value while the editor types it, and warn about a 
 
 This monorepo hosts two packages, released together:
 
-- **`backend/`**: the Python package [`plonegovbr.brfields`](https://pypi.org/project/plonegovbr.brfields/), with the Dexterity fields.
-- **`frontend/packages/volto-brwidgets/`**: the npm package [`@plonegovbr/volto-brwidgets`](https://www.npmjs.com/package/@plonegovbr/volto-brwidgets), with the Volto widgets.
+- **`packages/plonegovbr-brfields/`**: the Python package [`plonegovbr.brfields`](https://pypi.org/project/plonegovbr.brfields/), with the Dexterity fields.
+- **`packages/volto-brwidgets/`**: the npm package [`@plonegovbr/volto-brwidgets`](https://www.npmjs.com/package/@plonegovbr/volto-brwidgets), with the Volto widgets.
 
 ## Compatibility ✅
 
@@ -121,8 +121,8 @@ Contributions are welcome! Check out:
 Every pull request requires a [change log entry](https://6.docs.plone.org/contributing/index.html#change-log-entry), in one of these folders:
 
 - **repository**: `news`
-- **backend**: `backend/news`
-- **frontend**: `frontend/packages/volto-brwidgets/news`
+- **plonegovbr.brfields**: `packages/plonegovbr-brfields/news`
+- **@plonegovbr/volto-brwidgets**: `packages/volto-brwidgets/news`
 
 ## Credits & Acknowledgements 🙏
 

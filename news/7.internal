@@ -1,0 +1,1 @@
+Reorganize the repository into repoplone 2 components: the published packages live in `packages/`, `backend/` is the `demo` project with the Plone site `volto`, and `volto/` replaces `frontend/`. The images build from the repository root, and the CI reads the components from `repository.toml`. @ericof

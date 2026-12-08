@@ -31,17 +31,20 @@ jobs:
       python-version: ${{ needs.config.outputs.python-version }}
     if: ${{ needs.config.outputs.docs == 'true' }}
 
-  frontend:
+  volto:
     uses: ./.github/workflows/frontend.yml
     needs:
         - config
     with:
+        name: Volto
         base-tag: ${{ needs.config.outputs.base-tag }}
         image-name-prefix: ${{ needs.config.outputs.image-name-prefix }}
-        image-name-suffix: frontend
+        image-name-suffix: volto
         node-version: ${{ needs.config.outputs.node-version }}
-        volto-version: ${{ needs.config.outputs.volto-version }}
-    if: ${{ needs.config.outputs.frontend == 'true' }}
+        build-args: |
+          VOLTO_VERSION=${{ needs.config.outputs.volto-version }}
+        working-directory: volto
+    if: ${{ needs.config.outputs.volto == 'true' }}
     permissions:
       contents: read
       packages: write
@@ -51,15 +54,15 @@ jobs:
     uses: ./.github/workflows/tmp-frontend-storybook.yml
     needs:
       - config
-      - frontend
+      - volto
     # Built only where it is published from, and only once the frontend jobs
     # it would otherwise duplicate have passed. `always()` lets it run when
-    # `frontend` was skipped for a docs-only change; the failure check keeps it
+    # `volto` was skipped for a docs-only change; the failure check keeps it
     # from publishing on top of a broken build.
     if: ${{ needs.config.outputs.deploy-docs == 'true' && always() && github.ref == 'refs/heads/main' && !contains(needs.*.result, 'failure') }}
     with:
       node-version: ${{ needs.config.outputs.node-version }}
-      working-directory: "frontend"
+      working-directory: "volto"
       artifacts-store: true
 
   deploy-docs:
@@ -91,7 +94,7 @@ jobs:
     needs:
       - config
       - backend
-      - frontend
+      - volto
       - docs
       - storybook
       - deploy-docs
@@ -103,7 +106,7 @@ jobs:
           echo '| --- | --- |' >> $GITHUB_STEP_SUMMARY
           echo '| config | ${{ needs.config.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| backend | ${{ needs.backend.result }} |' >> $GITHUB_STEP_SUMMARY
-          echo '| frontend | ${{ needs.frontend.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| volto | ${{ needs.volto.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| docs | ${{ needs.docs.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| storybook | ${{ needs.storybook.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| deploy-docs | ${{ needs.deploy-docs.result }} |' >> $GITHUB_STEP_SUMMARY

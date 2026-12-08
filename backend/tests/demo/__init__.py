@@ -1,6 +1,6 @@
-"""Tests for the demo profile and its content type."""
+"""Tests for the volto profile of the demo and its content type."""
 
-DEMO_PROFILE = "plonegovbr.brfields:demo"
+DEMO_PROFILE = "demo:volto"
 PORTAL_TYPE = "DemoContent"
 
 #: A DemoContent payload where every field is valid.
