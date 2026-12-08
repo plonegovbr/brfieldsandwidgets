@@ -1,0 +1,1 @@
+Translate the validation messages, in English and Brazilian Portuguese, from the catalogs of the new `@plonegovbr/brwidgets` package, which now holds the formatting and the validators shared with the Plone Aurora widgets. The messages have new ids, such as `brwidgets.cep.invalid`, and English default messages. @ericof

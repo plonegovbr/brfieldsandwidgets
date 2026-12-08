@@ -3,10 +3,11 @@
 ARG VOLTO_VERSION=latest
 FROM plone/frontend-builder:${VOLTO_VERSION} AS builder
 
-# The workspace names the add-on as `../packages/volto-brwidgets`, but the
-# builder's pnpm installs nothing in projects outside `/app`. It goes to
-# `/app/packages/volto-brwidgets` instead, and the workspace and the lockfile
-# are rewritten to match.
+# The workspace names the packages as `../packages/<name>`, but the builder's
+# pnpm installs nothing in projects outside `/app`. They go to
+# `/app/packages/<name>` instead, and the workspace and the lockfile are
+# rewritten to match.
+COPY --chown=node packages/brwidgets /app/packages/brwidgets
 COPY --chown=node packages/volto-brwidgets /app/packages/volto-brwidgets
 COPY --chown=node volto/volto.config.js /app/
 COPY --chown=node volto/package.json /app/package.json.temp
@@ -21,6 +22,8 @@ RUN --mount=type=cache,id=pnpm,target=/app/.pnpm-store,uid=1000 <<EOT
     rm package.json.temp
     pnpm dlx mrs-developer missdev --no-config --fetch-https
     pnpm install && pnpm build:deps
+    # The base image's build:deps does not know the shared package.
+    pnpm --filter @plonegovbr/brwidgets build
     pnpm build
     # This is necessary because the build is trying to recreate the node_modules folder
     # by telling it to CI=1 it will just recreate them

@@ -7,17 +7,7 @@ import MaskedInputWidget, {
   type WidgetDisplayProps,
   type WidgetProps,
 } from '../MaskedInputWidget/MaskedInputWidget';
-import { formatCPF as brFormatCPF } from '@brazilian-utils/brazilian-utils';
-import type { MaybeString } from '../../helpers/format';
-
-/**
- * Format a CPF for display.
- *
- * @param value The digits of the CPF.
- * @returns The formatted CPF.
- */
-export const formatCPF = (value: MaybeString): string =>
-  brFormatCPF(value ?? '');
+import { formatCPF } from '@plonegovbr/brwidgets';
 
 /** CPFWidget, a widget for a CPF value. */
 const CPFWidget = (props: WidgetProps) => (

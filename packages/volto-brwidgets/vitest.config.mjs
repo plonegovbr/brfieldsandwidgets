@@ -6,6 +6,8 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const addonAlias = {
+  // The shared package from its source, so the tests need no build of it.
+  '@plonegovbr/brwidgets': path.resolve(__dirname, '../brwidgets/src'),
   '@plone/volto': path.resolve(__dirname, '../../volto/core/packages/volto/src'),
 };
 

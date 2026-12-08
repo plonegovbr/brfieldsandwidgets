@@ -17,6 +17,7 @@ The repository is a monorepo holding both packages and this documentation.
 |---|---|
 | `packages/plonegovbr-brfields/` | `plonegovbr.brfields` |
 | `packages/volto-brwidgets/` | `@plonegovbr/volto-brwidgets` |
+| `packages/brwidgets/` | `@plonegovbr/brwidgets`: formatting, validators and translated messages, shared by the widgets |
 | `backend/` | `demo`, the Plone project to develop and try `plonegovbr.brfields` |
 | `volto/` | The Volto project to develop and try `@plonegovbr/volto-brwidgets` |
 | `docs/` | This documentation |
@@ -119,6 +120,7 @@ Every change carries a news fragment, in the folder of the part it changes.
 | The repository | `news/` |
 | `plonegovbr.brfields` | `packages/plonegovbr-brfields/news/` |
 | `@plonegovbr/volto-brwidgets` | `packages/volto-brwidgets/news/` |
+| `@plonegovbr/brwidgets` | `packages/brwidgets/news/` |
 
 Name a fragment after its issue, as `42.bugfix`, or with a short slug, as `+new-field.feature`.
 Its type is one of `breaking`, `feature`, `bugfix`, `internal`, `documentation`, or `tests`.

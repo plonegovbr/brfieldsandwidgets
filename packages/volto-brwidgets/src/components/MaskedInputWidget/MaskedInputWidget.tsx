@@ -8,7 +8,7 @@
 import React, { useState } from 'react';
 import { Input } from 'semantic-ui-react';
 import FormFieldWrapper from '@plone/volto/components/manage/Widgets/FormFieldWrapper';
-import { cleanUpValue, type MaybeString } from '../../helpers/format';
+import { cleanUpValue, type MaybeString } from '@plonegovbr/brwidgets';
 
 /** The props Volto passes to a widget, as this package's widgets read them. */
 export interface WidgetProps {

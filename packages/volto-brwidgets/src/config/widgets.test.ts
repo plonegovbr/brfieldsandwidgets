@@ -12,10 +12,12 @@ import {
   TelefoneWidget,
   TelefoneWidgetDisplay,
 } from '../components/TelefoneWidget/TelefoneWidget';
-import { isValidCEP } from '../validators/cep';
-import { isValidCNPJ } from '../validators/cnpj';
-import { isValidCPF } from '../validators/cpf';
-import { isValidTelefone } from '../validators/telefone';
+import {
+  isValidCEP,
+  isValidCNPJ,
+  isValidCPF,
+  isValidTelefone,
+} from '@plonegovbr/brwidgets';
 
 /**
  * A configuration holding only some widgets.

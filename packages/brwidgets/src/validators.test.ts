@@ -1,24 +1,30 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { testIntl } from '../testing';
-import { isValidCEP } from './cep';
-import { isValidCNPJ } from './cnpj';
-import { isValidCPF } from './cpf';
-import { isValidTelefone } from './telefone';
+import { messages, type MessageDescriptor } from './messages';
+import {
+  isValidCEP,
+  isValidCNPJ,
+  isValidCPF,
+  isValidTelefone,
+  registerValidators,
+  validators,
+  type Validator,
+} from './validators';
 
 /**
- * Run a validator as Volto does.
+ * Run a validator as Volto and Aurora do, with a `formatMessage` that
+ * returns the message id.
  *
  * @param validator The validator.
  * @param value The value to validate.
  * @returns What the validator returns.
  */
-function validate(validator: (args: any) => string | undefined, value: any) {
+function validate(validator: Validator, value: any) {
   return validator({
     value,
     field: {},
     formData: {},
-    formatMessage: testIntl.formatMessage,
+    formatMessage: (message: MessageDescriptor) => message.id,
   });
 }
 
@@ -30,9 +36,7 @@ describe('isValidCEP', () => {
   it.each([['0131010'], ['013101000']])(
     'refuses %s for its length',
     (value) => {
-      expect(validate(isValidCEP, value)).toBe(
-        'O CEP deve ser no formato 99999-999',
-      );
+      expect(validate(isValidCEP, value)).toBe(messages.cepLength.id);
     },
   );
 
@@ -47,17 +51,13 @@ describe('isValidCNPJ', () => {
   });
 
   it('refuses a value with the wrong length', () => {
-    expect(validate(isValidCNPJ, '1122233300018')).toBe(
-      'O CNPJ deve ser no formato 99.999.999/9999-99',
-    );
+    expect(validate(isValidCNPJ, '1122233300018')).toBe(messages.cnpjLength.id);
   });
 
   it.each([['11222333000180'], ['00000000000000']])(
     'refuses %s for its check digits',
     (value) => {
-      expect(validate(isValidCNPJ, value)).toBe(
-        'O CNPJ informado não é válido',
-      );
+      expect(validate(isValidCNPJ, value)).toBe(messages.cnpjInvalid.id);
     },
   );
 
@@ -74,16 +74,14 @@ describe('isValidCPF', () => {
   it.each([['3773133545'], ['377313354530']])(
     'refuses %s for its length',
     (value) => {
-      expect(validate(isValidCPF, value)).toBe(
-        'O CPF deve ser no formato 999.999.999-99',
-      );
+      expect(validate(isValidCPF, value)).toBe(messages.cpfLength.id);
     },
   );
 
   it.each([['37731335450'], ['99999999999']])(
     'refuses %s for its check digits',
     (value) => {
-      expect(validate(isValidCPF, value)).toBe('O CPF informado não é válido');
+      expect(validate(isValidCPF, value)).toBe(messages.cpfInvalid.id);
     },
   );
 
@@ -99,13 +97,13 @@ describe('isValidTelefone', () => {
 
   it('refuses a number that is too short', () => {
     expect(validate(isValidTelefone, '113333444')).toBe(
-      'O telefone deve ser no formato (99) 9999-999 ou (99) 99999-999',
+      messages.telefoneLength.id,
     );
   });
 
   it('refuses a number that is too long', () => {
     expect(validate(isValidTelefone, '119876543210')).toBe(
-      'O telefone informado não é válido',
+      messages.telefoneInvalid.id,
     );
   });
 
@@ -113,12 +111,37 @@ describe('isValidTelefone', () => {
     'refuses %s for its format',
     (value) => {
       expect(validate(isValidTelefone, value)).toBe(
-        'O telefone informado não é válido',
+        messages.telefoneInvalid.id,
       );
     },
   );
 
   it.each([[undefined], [null], ['']])('accepts no value: %j', (value) => {
     expect(validate(isValidTelefone, value)).toBeUndefined();
+  });
+});
+
+describe('registerValidators', () => {
+  it('registers one validator per widget, depending on the widget', () => {
+    const config = { registerUtility: vi.fn() };
+    expect(registerValidators(config)).toBe(config);
+    expect(config.registerUtility).toHaveBeenCalledTimes(4);
+    for (const [widget, method] of Object.entries(validators)) {
+      expect(config.registerUtility).toHaveBeenCalledWith({
+        type: 'validator',
+        name: widget,
+        dependencies: { widget },
+        method,
+      });
+    }
+  });
+
+  it('covers the widgets of plonegovbr.brfields', () => {
+    expect(Object.keys(validators).sort()).toEqual([
+      'cep',
+      'cnpj',
+      'cpf',
+      'telefone',
+    ]);
   });
 });

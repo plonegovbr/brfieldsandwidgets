@@ -124,11 +124,27 @@ importers:
         specifier: ^2.2.0
         version: 2.3.0
 
-  ../packages/volto-brwidgets:
+  ../packages/brwidgets:
     dependencies:
       '@brazilian-utils/brazilian-utils':
         specifier: ^2.5.0
         version: 2.5.0
+    devDependencies:
+      tsup:
+        specifier: ^8.5.0
+        version: 8.5.1(@microsoft/api-extractor@7.43.0(@types/node@24.19.2))(jiti@2.7.0)(postcss@8.5.31)(typescript@5.9.3)(yaml@2.7.0)
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+      vitest:
+        specifier: ^3.1.2
+        version: 3.2.7(@types/debug@4.1.12)(@types/node@24.19.2)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@28.1.0(@noble/hashes@1.8.0))(less@3.13.1)(lightningcss@1.32.0)(sass@1.85.0)(terser@5.46.0)(yaml@2.7.0)
+
+  ../packages/volto-brwidgets:
+    dependencies:
+      '@plonegovbr/brwidgets':
+        specifier: workspace:*
+        version: link:../brwidgets
       react:
         specifier: ^18.2.0
         version: 18.2.0
@@ -15662,7 +15678,7 @@ snapshots:
       sirv: 3.0.2
       tinyglobby: 0.2.17
       tinyrainbow: 2.0.0
-      vitest: 3.2.7(@types/debug@4.1.12)(@types/node@24.19.2)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@25.0.1)(less@3.13.1)(lightningcss@1.32.0)(sass@1.85.0)(terser@5.46.0)(yaml@2.7.0)
+      vitest: 3.2.7(@types/debug@4.1.12)(@types/node@24.19.2)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@28.1.0(@noble/hashes@1.8.0))(less@3.13.1)(lightningcss@1.32.0)(sass@1.85.0)(terser@5.46.0)(yaml@2.7.0)
 
   '@vitest/utils@2.0.5':
     dependencies:

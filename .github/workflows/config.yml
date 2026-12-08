@@ -124,6 +124,7 @@ jobs:
               - '.github/workflows/tmp-docs-*'
               - 'volto/**'
               - 'packages/volto-brwidgets/**'
+              - 'packages/brwidgets/**'
               - '.github/workflows/frontend.yml'
               - '.github/workflows/tmp-frontend-*'
 

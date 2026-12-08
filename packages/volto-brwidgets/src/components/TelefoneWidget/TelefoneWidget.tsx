@@ -7,7 +7,7 @@ import MaskedInputWidget, {
   type WidgetDisplayProps,
   type WidgetProps,
 } from '../MaskedInputWidget/MaskedInputWidget';
-import { applyMaskTelefone } from '../../helpers/format';
+import { applyMaskTelefone } from '@plonegovbr/brwidgets';
 
 /** TelefoneWidget, a widget for a phone number, landline or mobile. */
 const TelefoneWidget = (props: WidgetProps) => (

@@ -7,17 +7,7 @@ import MaskedInputWidget, {
   type WidgetDisplayProps,
   type WidgetProps,
 } from '../MaskedInputWidget/MaskedInputWidget';
-import { formatCNPJ as brFormatCNPJ } from '@brazilian-utils/brazilian-utils';
-import type { MaybeString } from '../../helpers/format';
-
-/**
- * Format a CNPJ for display.
- *
- * @param value The digits of the CNPJ.
- * @returns The formatted CNPJ.
- */
-export const formatCNPJ = (value: MaybeString): string =>
-  brFormatCNPJ(value ?? '');
+import { formatCNPJ } from '@plonegovbr/brwidgets';
 
 /** CNPJWidget, a widget for a CNPJ value. */
 const CNPJWidget = (props: WidgetProps) => (

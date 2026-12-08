@@ -52,6 +52,10 @@ module.exports = {
           ['@plone/volto-slate', `${coreLocation}/packages/volto-slate/src`],
           ['@plone/registry', `${coreLocation}/packages/registry/src`],
           [
+            '@plonegovbr/brwidgets',
+            `${projectRootPath}/../packages/brwidgets/src`,
+          ],
+          [
             '@plonegovbr/volto-brwidgets',
             `${projectRootPath}/../packages/volto-brwidgets/src`,
           ],

@@ -3,7 +3,7 @@ import React from 'react';
 
 import { fireEvent, render, screen } from '../../testing';
 import MaskedInputWidget from './MaskedInputWidget';
-import { applyMask } from '../../helpers/format';
+import { applyMask } from '@plonegovbr/brwidgets';
 
 const format = (value?: string | null) => applyMask(value, '99-99');
 

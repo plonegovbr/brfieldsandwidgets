@@ -80,16 +80,20 @@ core/packages/registry/dist: $(shell find core/packages/registry/src -type f)
 core/packages/components/dist: $(shell find core/packages/components/src -type f)
 	pnpm --filter @plone/components build
 
+../packages/brwidgets/dist: $(shell find ../packages/brwidgets/src -type f)
+	pnpm --filter @plonegovbr/brwidgets build
+
 .PHONY: build-deps
-build-deps: core/packages/registry/dist core/packages/components/dist ## Build dependencies
+build-deps: core/packages/registry/dist core/packages/components/dist ../packages/brwidgets/dist ## Build dependencies
 
 .PHONY: i18n
-i18n: ## Sync i18n
+i18n: ## Sync i18n, with the translations of @plonegovbr/brwidgets
 	pnpm --filter $(ADDON_NAME) i18n
+	pnpm --filter @plonegovbr/brwidgets i18n:volto
 
 .PHONY: ci-i18n
 ci-i18n: ## Check if i18n is not synced
-	pnpm --filter $(ADDON_NAME) i18n && git diff -G'^[^\"POT]' --exit-code
+	pnpm --filter $(ADDON_NAME) i18n && pnpm --filter @plonegovbr/brwidgets i18n:volto && git diff -G'^[^\"POT]' --exit-code
 
 .PHONY: format
 format: ## Format codebase

@@ -16,42 +16,42 @@ msgstr ""
 "Preferred-Encodings: utf-8\n"
 "Domain: volto\n"
 
-#. Default: "O CEP deve ser no formato 99999-999"
+#. Default: "The CEP is not valid"
 #: helpers/MessageLabels
-msgid "O CEP deve ser no formato 99999-999"
-msgstr ""
+msgid "brwidgets.cep.invalid"
+msgstr "O CEP informado não é válido"
 
-#. Default: "O CEP informado não é válido"
+#. Default: "The CEP must have the format 99999-999"
 #: helpers/MessageLabels
-msgid "O CEP informado não é válido"
-msgstr ""
+msgid "brwidgets.cep.length"
+msgstr "O CEP deve ser no formato 99999-999"
 
-#. Default: "O CNPJ deve ser no formato 99.999.999/9999-99"
+#. Default: "The CNPJ is not valid"
 #: helpers/MessageLabels
-msgid "O CNPJ deve ser no formato 99.999.999/9999-99"
-msgstr ""
+msgid "brwidgets.cnpj.invalid"
+msgstr "O CNPJ informado não é válido"
 
-#. Default: "O CNPJ informado não é válido"
+#. Default: "The CNPJ must have the format 99.999.999/9999-99"
 #: helpers/MessageLabels
-msgid "O CNPJ informado não é válido"
-msgstr ""
+msgid "brwidgets.cnpj.length"
+msgstr "O CNPJ deve ser no formato 99.999.999/9999-99"
 
-#. Default: "O CPF deve ser no formato 999.999.999-99"
+#. Default: "The CPF is not valid"
 #: helpers/MessageLabels
-msgid "O CPF deve ser no formato 999.999.999-99"
-msgstr ""
+msgid "brwidgets.cpf.invalid"
+msgstr "O CPF informado não é válido"
 
-#. Default: "O CPF informado não é válido"
+#. Default: "The CPF must have the format 999.999.999-99"
 #: helpers/MessageLabels
-msgid "O CPF informado não é válido"
-msgstr ""
+msgid "brwidgets.cpf.length"
+msgstr "O CPF deve ser no formato 999.999.999-99"
 
-#. Default: "O telefone deve ser no formato (99) 9999-999 ou (99) 99999-999"
+#. Default: "The phone number is not valid"
 #: helpers/MessageLabels
-msgid "O telefone deve ser no formato (99) 9999-999 ou (99) 99999-999"
-msgstr ""
+msgid "brwidgets.telefone.invalid"
+msgstr "O telefone informado não é válido"
 
-#. Default: "O telefone informado não é válido"
+#. Default: "The phone number must have the format (99) 9999-999 or (99) 99999-999"
 #: helpers/MessageLabels
-msgid "O telefone informado não é válido"
-msgstr ""
+msgid "brwidgets.telefone.length"
+msgstr "O telefone deve ser no formato (99) 9999-999 ou (99) 99999-999"

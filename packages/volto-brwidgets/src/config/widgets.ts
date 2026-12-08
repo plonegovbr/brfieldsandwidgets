@@ -1,4 +1,5 @@
 import type { ConfigType } from '@plone/registry';
+import { registerValidators } from '@plonegovbr/brwidgets';
 // Widgets
 import { CEPWidget, CEPWidgetDisplay } from '../components/CEPWidget/CEPWidget';
 import { CPFWidget, CPFWidgetDisplay } from '../components/CPFWidget/CPFWidget';
@@ -10,12 +11,6 @@ import {
   TelefoneWidget,
   TelefoneWidgetDisplay,
 } from '../components/TelefoneWidget/TelefoneWidget';
-
-// Validators
-import { isValidCEP } from '../validators/cep';
-import { isValidCPF } from '../validators/cpf';
-import { isValidCNPJ } from '../validators/cnpj';
-import { isValidTelefone } from '../validators/telefone';
 
 /**
  * Register the widgets, view widgets and validators of this package.
@@ -39,39 +34,8 @@ export const registerWidgets = (config: ConfigType) => {
   config.widgets.views.widget.cnpj = CNPJWidgetDisplay;
   config.widgets.views.widget.telefone = TelefoneWidgetDisplay;
 
-  // Validators
-  config.registerUtility({
-    type: 'validator',
-    name: 'cep',
-    dependencies: {
-      widget: 'cep',
-    },
-    method: isValidCEP,
-  });
-  config.registerUtility({
-    type: 'validator',
-    name: 'cnpj',
-    dependencies: {
-      widget: 'cnpj',
-    },
-    method: isValidCNPJ,
-  });
-  config.registerUtility({
-    type: 'validator',
-    name: 'cpf',
-    dependencies: {
-      widget: 'cpf',
-    },
-    method: isValidCPF,
-  });
-  config.registerUtility({
-    type: 'validator',
-    name: 'telefone',
-    dependencies: {
-      widget: 'telefone',
-    },
-    method: isValidTelefone,
-  });
+  // Validators, shared with the Aurora add-on
+  registerValidators(config);
   return config;
 };
 

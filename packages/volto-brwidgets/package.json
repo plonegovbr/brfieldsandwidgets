@@ -35,7 +35,7 @@
   "addons": [],
   "theme": "",
   "dependencies": {
-    "@brazilian-utils/brazilian-utils": "^2.5.0"
+    "@plonegovbr/brwidgets": "workspace:*"
   },
   "peerDependencies": {
     "react": "^18.2.0",

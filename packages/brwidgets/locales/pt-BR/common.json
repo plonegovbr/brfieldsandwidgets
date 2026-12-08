@@ -1,0 +1,20 @@
+{
+  "brwidgets": {
+    "cep": {
+      "length": "O CEP deve ser no formato 99999-999",
+      "invalid": "O CEP informado não é válido"
+    },
+    "cnpj": {
+      "length": "O CNPJ deve ser no formato 99.999.999/9999-99",
+      "invalid": "O CNPJ informado não é válido"
+    },
+    "cpf": {
+      "length": "O CPF deve ser no formato 999.999.999-99",
+      "invalid": "O CPF informado não é válido"
+    },
+    "telefone": {
+      "length": "O telefone deve ser no formato (99) 9999-999 ou (99) 99999-999",
+      "invalid": "O telefone informado não é válido"
+    }
+  }
+}

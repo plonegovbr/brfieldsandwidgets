@@ -48,6 +48,20 @@ components = ["volto"]
 [package.publishing]
 mode = "local"
 
+# Keep this package after the add-ons: repoplone makes the first package of
+# each family its primary package.
+[[package]]
+type = "node"
+name = "@plonegovbr/brwidgets"
+path = "packages/brwidgets"
+code_path = "src"
+changelog = "packages/brwidgets/CHANGELOG.md"
+towncrier.settings = "packages/brwidgets/towncrier.toml"
+components = ["volto"]
+
+[package.publishing]
+mode = "local"
+
 [cookieplone]
 template = "monorepo_addon"
 template_version = "cccf30f64531530f662d9b8fb326ea1eb465b380"
