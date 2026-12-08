@@ -7,7 +7,7 @@
   <genericsetup:registerProfile
       name="default"
       title="Brazilian Fields Demo: Install"
-      description="Install plonegovbr.brfields in the demo site."
+      description="Install plonegovbr.brfields and the DemoContent type in the demo site."
       provides="Products.GenericSetup.interfaces.EXTENSION"
       directory="profiles/default"
       />
@@ -15,10 +15,19 @@
   <genericsetup:registerProfile
       name="volto"
       title="Brazilian Fields Demo: Volto example content"
-      description="Add the DemoContent type and the example content of the Volto site."
+      description="Add the example content of the Volto site."
       provides="Products.GenericSetup.interfaces.EXTENSION"
       directory="profiles/volto"
       post_handler=".setuphandlers.initial.create_volto_content"
+      />
+
+  <genericsetup:registerProfile
+      name="aurora"
+      title="Brazilian Fields Demo: Plone Aurora example content"
+      description="Configure the site for Plone Aurora and add the example content of the Aurora site."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/aurora"
+      post_handler=".setuphandlers.initial.create_aurora_content"
       />
 
 </configure>

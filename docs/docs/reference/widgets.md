@@ -58,5 +58,5 @@ It takes the props of a Volto widget, a `format` function that formats the digit
 
 ## Storybook
 
-Every widget has stories next to its source.
+Every component has stories next to its source, under {guilabel}`Volto add-on` in the published Storybook.
 The published Storybook is at [plonegovbr.github.io/brfieldsandwidgets/storybook](https://plonegovbr.github.io/brfieldsandwidgets/storybook/).

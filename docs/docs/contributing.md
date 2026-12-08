@@ -11,15 +11,17 @@ myst:
 
 # Contributing
 
-The repository is a monorepo holding both packages and this documentation.
+The repository is a monorepo holding the packages and this documentation.
 
 | Path | Holds |
 |---|---|
 | `packages/plonegovbr-brfields/` | `plonegovbr.brfields` |
 | `packages/volto-brwidgets/` | `@plonegovbr/volto-brwidgets` |
+| `packages/aurora-brwidgets/` | `@plonegovbr/aurora-brwidgets` |
 | `packages/brwidgets/` | `@plonegovbr/brwidgets`: formatting, validators and translated messages, shared by the widgets |
 | `backend/` | `demo`, the Plone project to develop and try `plonegovbr.brfields` |
 | `volto/` | The Volto project to develop and try `@plonegovbr/volto-brwidgets` |
+| `aurora/` | The Plone Aurora app to develop and try `@plonegovbr/aurora-brwidgets` |
 | `docs/` | This documentation |
 
 Report problems and propose changes on [GitHub](https://github.com/plonegovbr/brfieldsandwidgets).
@@ -28,13 +30,13 @@ Report problems and propose changes on [GitHub](https://github.com/plonegovbr/br
 
 You need [uv](https://docs.astral.sh/uv/), Node.js 24, and [pnpm](https://pnpm.io/).
 
-Install both packages from the repository root.
+Install the backend and both frontends from the repository root.
 
 ```shell
 make install
 ```
 
-The backend's installation also creates the Plone site `volto`, with the example content of the demo project.
+The backend's installation also creates the Plone sites `volto` and `aurora`, each with the example content of the demo project for its frontend.
 The virtual environment is in `.venv`, at the repository root.
 
 ## Run
@@ -51,11 +53,17 @@ In a second terminal, start the Volto frontend at `http://localhost:3000`.
 make volto-start
 ```
 
+Or start the Plone Aurora frontend at `http://localhost:3100`.
+
+```shell
+make aurora-start
+```
+
 Log in with the username `admin` and the password `admin`.
 
 ## Test
 
-Run both test suites from the repository root.
+Run every test suite from the repository root.
 
 ```shell
 make test
@@ -66,6 +74,7 @@ Or run one of them.
 ```shell
 make backend-test
 make volto-test
+make aurora-test
 ```
 
 To see the test coverage of `plonegovbr.brfields`, run the following commands.
@@ -82,16 +91,19 @@ make format
 make lint
 ```
 
-`make lint` also checks the types of the frontend add-on, as continuous integration does.
+`make lint` also checks the types of the frontend add-ons, as continuous integration does.
 
 ## Storybook
 
-Every widget has stories next to its source, in `*.stories.tsx` files.
-Start Storybook at `http://localhost:6006`.
+Every component of both frontend add-ons has stories next to its source, in `*.stories.tsx` files.
+The Plone Aurora app's Storybook shows the stories of the Plone Aurora add-on, and the Volto app's Storybook as a reference.
+Start both, and open the Plone Aurora app's at `http://localhost:6106`.
 
 ```shell
 make storybook-start
 ```
+
+To build both, composed, in `.storybook-build`, run `make storybook-build`.
 
 ## Documentation
 
@@ -120,6 +132,7 @@ Every change carries a news fragment, in the folder of the part it changes.
 | The repository | `news/` |
 | `plonegovbr.brfields` | `packages/plonegovbr-brfields/news/` |
 | `@plonegovbr/volto-brwidgets` | `packages/volto-brwidgets/news/` |
+| `@plonegovbr/aurora-brwidgets` | `packages/aurora-brwidgets/news/` |
 | `@plonegovbr/brwidgets` | `packages/brwidgets/news/` |
 
 Name a fragment after its issue, as `42.bugfix`, or with a short slug, as `+new-field.feature`.

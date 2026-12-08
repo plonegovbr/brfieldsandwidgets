@@ -1,0 +1,17 @@
+/*
+ * In the app, Plone Aurora loads Tailwind and the token contract. Here the
+ * Storybook does, in Aurora's cascade layer order. Tailwind must also scan the
+ * Quanta components that the widgets render.
+ */
+@layer theme, base, components, plone-components, plone-content, plone-layout, utilities, custom;
+
+@import '@plone/theming/styles/tailwind.css';
+
+@source '../../packages/aurora-brwidgets/node_modules/@plone/quanta/dist';
+
+/* The widgets fill the width of their form: give the stories one. */
+@layer custom {
+  :where(#storybook-root) {
+    width: min(40rem, 100vw - 2rem);
+  }
+}

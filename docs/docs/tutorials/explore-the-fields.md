@@ -36,7 +36,7 @@ make install
 ```
 
 This takes a few minutes.
-It also creates a site named `Plone`, with the demo profile applied, so the site already holds an example item.
+It also creates a site named `volto`, with the demo profiles applied, so the site already holds an example item.
 
 ## Start the backend
 
@@ -54,7 +54,7 @@ You should see a line ending with `Serving on http://127.0.0.1:8080`.
 In a second terminal, from the same folder, start Volto.
 
 ```shell
-make frontend-start
+make volto-start
 ```
 
 When the build finishes, open `http://localhost:3000` in your browser.

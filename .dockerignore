@@ -32,6 +32,11 @@ volto/core
 volto/build
 volto/cypress
 volto/cache
+aurora/build
+aurora/.react-router
+aurora/.plone
+aurora/public/locales
+aurora/core
 
 # Logs
 **/*.log

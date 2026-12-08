@@ -22,6 +22,7 @@ If you are meeting the packages for the first time, work through {doc}`/tutorial
 
 install
 install-the-frontend
+install-the-aurora-frontend
 use-the-demo-profile
 add-fields-to-a-content-type
 ```
@@ -45,11 +46,18 @@ Add `plonegovbr.brfields` to a Plone project, and install its profile in a site.
 Add `@plonegovbr/volto-brwidgets` to a Volto project, so editors get the widgets.
 ````
 
-````{grid-item-card} Use the demo profile
+````{grid-item-card} Install the Plone Aurora frontend
+:link: install-the-aurora-frontend
+:link-type: doc
+
+Add `@plonegovbr/aurora-brwidgets` to a Plone Aurora app, so editors get the widgets.
+````
+
+````{grid-item-card} Use the demo profiles
 :link: use-the-demo-profile
 :link-type: doc
 
-Apply the profile that adds a content type using every field, and an example item.
+Create the demo sites of the repository, with a content type using every field, and an example item.
 ````
 `````
 

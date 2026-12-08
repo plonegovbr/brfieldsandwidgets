@@ -18,16 +18,17 @@ Dexterity fields and Volto widgets for data used in Brazilian projects.
 | `Telefone` 📞 | A phone number, landline or mobile | `(11)98765-4321` |
 
 The backend fields validate every value stored in them.
-The Volto widgets format each value while the editor types it, and warn about a wrong value before the form is sent.
+The Volto and Plone Aurora widgets format each value while the editor types it, and warn about a wrong value before the form is sent.
 
 📖 Read the documentation at [plonegovbr.github.io/brfieldsandwidgets](https://plonegovbr.github.io/brfieldsandwidgets/), and browse the widgets in [Storybook](https://plonegovbr.github.io/brfieldsandwidgets/storybook/).
 
 ## Packages 📦
 
-This monorepo hosts three packages, released together:
+This monorepo hosts four packages, released together:
 
 - **`packages/plonegovbr-brfields/`**: the Python package [`plonegovbr.brfields`](https://pypi.org/project/plonegovbr.brfields/), with the Dexterity fields.
 - **`packages/volto-brwidgets/`**: the npm package [`@plonegovbr/volto-brwidgets`](https://www.npmjs.com/package/@plonegovbr/volto-brwidgets), with the Volto widgets.
+- **`packages/aurora-brwidgets/`**: the npm package `@plonegovbr/aurora-brwidgets`, with the Plone Aurora widgets.
 - **`packages/brwidgets/`**: the npm package `@plonegovbr/brwidgets`, with the formatting, validators and translated messages the widgets share.
 
 ## Compatibility ✅
@@ -37,6 +38,7 @@ This monorepo hosts three packages, released together:
 | Plone | 6.1 and 6.2 |
 | Python | 3.11 to 3.14 |
 | Volto | 19, developed against 19.5.1 |
+| Plone Aurora | developed against 1.0.0-alpha.35 |
 
 ## Use the fields 🧩
 
@@ -51,7 +53,7 @@ class IEmpresa(model.Schema):
     responsavel = CPF(title="CPF do responsável", required=False)
 ```
 
-Then add `@plonegovbr/volto-brwidgets` to your Volto project's add-ons.
+Then add `@plonegovbr/volto-brwidgets` to your Volto project's add-ons, or `@plonegovbr/aurora-brwidgets` to your Plone Aurora app's.
 The [installation guides](https://plonegovbr.github.io/brfieldsandwidgets/how-to-guides/index.html) have the details.
 
 ## Development 💻
@@ -71,7 +73,7 @@ cd brfieldsandwidgets
 make install
 ```
 
-This also creates a site with a demo content type using every field.
+This also creates two sites, `volto` and `aurora`, with a demo content type using every field.
 
 ### Fire up the servers 🔥
 
@@ -81,10 +83,16 @@ Start the **Backend** (Plone) at [http://localhost:8080/](http://localhost:8080/
 make backend-start
 ```
 
-In a new terminal, start the **Frontend** (Volto) at [http://localhost:3000/](http://localhost:3000/):
+In a new terminal, start the **Volto frontend** at [http://localhost:3000/](http://localhost:3000/), with the site `volto`:
 
 ```shell
-make frontend-start
+make volto-start
+```
+
+Or start the **Plone Aurora frontend** at [http://localhost:3100/](http://localhost:3100/), with the site `aurora`:
+
+```shell
+make aurora-start
 ```
 
 ### Tests and code quality 🧐
@@ -104,7 +112,8 @@ make docs-live
 
 ### Running with Docker 🐳
 
-The stack builds both images from this repository, and serves them behind Traefik at [http://brfieldsandwidgets.localhost](http://brfieldsandwidgets.localhost):
+The stack runs the backend and both frontends behind Traefik: Volto at [http://brfieldsandwidgets.localhost](http://brfieldsandwidgets.localhost), and Plone Aurora at [http://aurora.brfieldsandwidgets.localhost](http://aurora.brfieldsandwidgets.localhost).
+It pulls the published images, and builds an image from this repository only when it can't pull it; `make stack-build` builds them all.
 
 ```shell
 make stack-create-site
@@ -124,6 +133,7 @@ Every pull request requires a [change log entry](https://6.docs.plone.org/contri
 - **repository**: `news`
 - **plonegovbr.brfields**: `packages/plonegovbr-brfields/news`
 - **@plonegovbr/volto-brwidgets**: `packages/volto-brwidgets/news`
+- **@plonegovbr/aurora-brwidgets**: `packages/aurora-brwidgets/news`
 - **@plonegovbr/brwidgets**: `packages/brwidgets/news`
 
 ## Credits & Acknowledgements 🙏

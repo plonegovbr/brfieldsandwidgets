@@ -24,6 +24,12 @@ type = "node-volto"
 path = "volto"
 changelog_package = "@plonegovbr/volto-brwidgets"
 
+[[component]]
+name = "aurora"
+type = "node-aurora"
+path = "aurora"
+changelog_package = "@plonegovbr/aurora-brwidgets"
+
 [[package]]
 type = "python-plone"
 name = "plonegovbr.brfields"
@@ -48,6 +54,18 @@ components = ["volto"]
 [package.publishing]
 mode = "local"
 
+[[package]]
+type = "node-aurora"
+name = "@plonegovbr/aurora-brwidgets"
+path = "packages/aurora-brwidgets"
+code_path = "."
+changelog = "packages/aurora-brwidgets/CHANGELOG.md"
+towncrier.settings = "packages/aurora-brwidgets/towncrier.toml"
+components = ["aurora"]
+
+[package.publishing]
+mode = "local"
+
 # Keep this package after the add-ons: repoplone makes the first package of
 # each family its primary package.
 [[package]]
@@ -57,7 +75,7 @@ path = "packages/brwidgets"
 code_path = "src"
 changelog = "packages/brwidgets/CHANGELOG.md"
 towncrier.settings = "packages/brwidgets/towncrier.toml"
-components = ["volto"]
+components = ["volto", "aurora"]
 
 [package.publishing]
 mode = "local"

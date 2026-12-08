@@ -39,11 +39,20 @@ Code analysis, type checks, internationalization checks, and unit tests for the 
 | Node.js | 24 |
 | React | 18, as a peer dependency |
 
+The Plone Aurora add-on runs the same checks against the following versions.
+
+| Dependency | Version |
+|---|---|
+| Plone Aurora | 1.0.0-alpha.35 |
+| Node.js | 24 |
+| React | 19, as a peer dependency |
+
 ## User interfaces
 
 | Interface | Status |
 |---|---|
 | Volto | Supported. |
+| Plone Aurora | Supported, as an alpha: Plone Aurora itself is in alpha. |
 | Classic UI | Not supported. The fields validate in Classic UI forms, but no widget formats them. |
 
 ## Changelogs
@@ -51,3 +60,5 @@ Code analysis, type checks, internationalization checks, and unit tests for the 
 -   [Repository changelog](https://github.com/plonegovbr/brfieldsandwidgets/blob/main/CHANGELOG.md).
 -   [`plonegovbr.brfields` changelog](https://github.com/plonegovbr/brfieldsandwidgets/blob/main/packages/plonegovbr-brfields/CHANGELOG.md).
 -   [`@plonegovbr/volto-brwidgets` changelog](https://github.com/plonegovbr/brfieldsandwidgets/blob/main/packages/volto-brwidgets/CHANGELOG.md).
+-   [`@plonegovbr/aurora-brwidgets` changelog](https://github.com/plonegovbr/brfieldsandwidgets/blob/main/packages/aurora-brwidgets/CHANGELOG.md).
+-   [`@plonegovbr/brwidgets` changelog](https://github.com/plonegovbr/brfieldsandwidgets/blob/main/packages/brwidgets/CHANGELOG.md).

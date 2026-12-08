@@ -1,3 +1,4 @@
+from . import AURORA_PROFILE
 from . import DEFAULT_PROFILE
 from . import VOLTO_PROFILE
 from demo import PACKAGE_NAME
@@ -29,11 +30,17 @@ class TestSetupInstall:
         """Test latest version of default profile."""
         assert profile_last_version(DEFAULT_PROFILE) == "1000"
 
-    def test_volto_profile_not_installed(self, setup_tool):
-        """The default profile does not apply the volto profile."""
-        assert setup_tool.getLastVersionForProfile(VOLTO_PROFILE) == "unknown"
+    @pytest.mark.parametrize("profile_id", [VOLTO_PROFILE, AURORA_PROFILE])
+    def test_frontend_profile_not_installed(self, setup_tool, profile_id: str):
+        """The default profile applies neither frontend profile."""
+        assert setup_tool.getLastVersionForProfile(profile_id) == "unknown"
 
-    def test_demo_type_not_installed(self):
-        """The demo content type comes only with the volto profile."""
+    def test_demo_type_installed(self):
+        """The default profile adds the demo content type, for both sites."""
         types_tool = api.portal.get_tool("portal_types")
-        assert "DemoContent" not in types_tool.objectIds()
+        assert "DemoContent" in types_tool.objectIds()
+
+    def test_displayed_types(self):
+        """The demo type is listed in the navigation."""
+        displayed = api.portal.get_registry_record("plone.displayed_types")
+        assert "DemoContent" in displayed

@@ -1,7 +1,7 @@
 name: Frontend CI
 
-# One frontend component: the Volto app in `volto`. The Aurora app will use
-# this workflow too, as its Makefile has the same targets.
+# One frontend component: the Volto app in `volto`, or the Aurora app in
+# `aurora`. Each app's Makefile has the same targets.
 
 on:
   workflow_call:
