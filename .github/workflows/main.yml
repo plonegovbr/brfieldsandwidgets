@@ -67,27 +67,25 @@ jobs:
       contents: read
       packages: write
 
+  # Builds and tests the stories of both apps whenever either changes, and
+  # uploads them for the published site from main.
   storybook:
     name: "Storybook"
-    uses: ./.github/workflows/tmp-frontend-storybook.yml
+    uses: ./.github/workflows/storybook.yml
+    needs:
+      - config
+    if: ${{ needs.config.outputs.volto == 'true' || needs.config.outputs.aurora == 'true' || needs.config.outputs.deploy-docs == 'true' }}
+    with:
+      node-version: ${{ needs.config.outputs.node-version }}
+      artifacts-store: ${{ github.ref == 'refs/heads/main' }}
+
+  deploy-docs:
+    name: "Deploy documentation and Storybook"
+    uses: ./.github/workflows/docs-publish.yml
     needs:
       - config
       - volto
       - aurora
-    # Built only where it is published from, and only once the frontend jobs
-    # it would otherwise duplicate have passed. `always()` lets it run when
-    # a frontend was skipped for a docs-only change; the failure check keeps
-    # it from publishing on top of a broken build.
-    if: ${{ needs.config.outputs.deploy-docs == 'true' && always() && github.ref == 'refs/heads/main' && !contains(needs.*.result, 'failure') }}
-    with:
-      node-version: ${{ needs.config.outputs.node-version }}
-      artifacts-store: true
-
-  deploy-docs:
-    name: "Deploy documentation and Storybook"
-    uses: ./.github/workflows/tmp-docs-publish.yml
-    needs:
-      - config
       - docs
       - storybook
     if: ${{ needs.config.outputs.deploy-docs == 'true' && always() && github.ref == 'refs/heads/main' && !contains(needs.*.result, 'failure') }}

@@ -28,7 +28,8 @@
     "stylelint": "stylelint --config .stylelintrc '../packages/aurora-brwidgets/styles/**/*.{css,scss,less}' --allow-empty-input",
     "stylelint:fix": "stylelint --config .stylelintrc '../packages/aurora-brwidgets/styles/**/*.{css,scss,less}' --fix --allow-empty-input",
     "storybook": "storybook dev -p 6106",
-    "storybook-build": "storybook build"
+    "storybook-build": "storybook build",
+    "storybook-test": "node scripts/test-storybooks.mjs"
   },
   "dependencies": {
     "@plone/aurora": "catalog:",
@@ -50,12 +51,14 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "axe-core": "catalog:",
     "eslint": "catalog:",
     "eslint-config-prettier": "catalog:",
     "eslint-plugin-jsx-a11y": "catalog:",
     "eslint-plugin-react": "catalog:",
     "eslint-plugin-react-hooks": "catalog:",
     "globals": "catalog:",
+    "playwright": "catalog:",
     "prettier": "catalog:",
     "storybook": "catalog:",
     "stylelint": "catalog:",

@@ -7,8 +7,8 @@ name: Documentation Deploy
 #     site/storybook/ Storybook
 #
 # One artifact, one deployment, so neither half can overwrite the other. This
-# is why neither builder deploys on its own — see tmp-docs-build.yml and
-# tmp-frontend-storybook.yml.
+# is why neither builder deploys on its own — see docs-build.yml and
+# storybook.yml.
 #
 # Requires the repository's Pages source to be set to "GitHub Actions".
 

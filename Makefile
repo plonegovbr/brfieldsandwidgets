@@ -232,6 +232,10 @@ storybook-build:  ## Build the Storybooks of both apps, composed, in .storybook-
 	VOLTO_STORYBOOK_URL=./volto $(MAKE) -C "./aurora/" storybook-build STORYBOOK_BUILD_DIR=$(STORYBOOK_BUILD_DIR)
 	$(MAKE) -C "./volto/" storybook-build STORYBOOK_BUILD_DIR=$(STORYBOOK_BUILD_DIR)/volto
 
+.PHONY: storybook-test
+storybook-test:  ## Test every story of both Storybooks, built in .storybook-build: render, play function, accessibility
+	$(MAKE) -C "./aurora/" storybook-test STORYBOOK_BUILD_DIR=$(STORYBOOK_BUILD_DIR)
+
 ###########################################
 # Container images
 ###########################################

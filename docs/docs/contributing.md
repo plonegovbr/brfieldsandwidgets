@@ -106,6 +106,14 @@ make storybook-start
 ```
 
 To build both, composed, in `.storybook-build`, run `make storybook-build`.
+Then test every story of both, as continuous integration does.
+
+```shell
+make storybook-test
+```
+
+The test checks that each story renders, that its play function passes, and that axe finds no accessibility violation in it.
+A story that needs an axe rule turned off sets it in its `a11y` parameter, with a comment that says why.
 
 ## Documentation
 

@@ -52,9 +52,8 @@ jobs:
       node-version: ${{ inputs.node-version }}
       working-directory: ${{ inputs.working-directory }}
 
-  # Storybook is not built here. It is built from main.yml, only on the branch
-  # that publishes, because its output is deployed as part of the documentation
-  # site rather than on its own. See tmp-frontend-storybook.yml.
+  # Storybook is not built here: main.yml builds and tests the Storybooks of
+  # both apps together, composed, with storybook.yml.
 
   release:
     name: "${{ inputs.name }}: Build and publish container image"

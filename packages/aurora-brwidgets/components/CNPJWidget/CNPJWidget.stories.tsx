@@ -51,9 +51,16 @@ export const Required: Story = {
   args: { required: true },
 };
 
-/** A disabled field. */
+/**
+ * A disabled field. Quanta greys out a disabled field's text. WCAG asks no
+ * contrast of inactive controls, but axe does not tie the description to
+ * the disabled field.
+ */
 export const Disabled: Story = {
   args: { value: '11222333000181', disabled: true },
+  parameters: {
+    a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } },
+  },
 };
 
 /** A read-only field. */

@@ -116,28 +116,28 @@ jobs:
             docs:
               - 'docs/**'
               - '.github/workflows/docs.yml'
-              - '.github/workflows/tmp-docs-*'
+              - '.github/workflows/docs-*'
               - 'packages/**'
               - 'backend/**'
               - '.github/workflows/backend*'
               - 'volto/**'
               - 'aurora/**'
               - '.github/workflows/frontend*'
-              - '.github/workflows/tmp-frontend-*'
+              - '.github/workflows/storybook.yml'
             # Wider than `docs` on purpose: the published site is documentation
             # *and* Storybook, deployed as one artifact. A frontend-only change
             # still has to rebuild both, or the two halves drift apart.
             deploy-docs:
               - 'docs/**'
               - '.github/workflows/docs.yml'
-              - '.github/workflows/tmp-docs-*'
+              - '.github/workflows/docs-*'
               - 'volto/**'
               - 'packages/volto-brwidgets/**'
               - 'packages/brwidgets/**'
               - 'aurora/**'
               - 'packages/aurora-brwidgets/**'
               - '.github/workflows/frontend.yml'
-              - '.github/workflows/tmp-frontend-*'
+              - '.github/workflows/storybook.yml'
 
       - name: Test vars
         run: |

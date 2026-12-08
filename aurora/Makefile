@@ -161,6 +161,12 @@ storybook-build: ## Build Storybook
 	@echo "$(GREEN)==> Build Storybook$(RESET)"
 	pnpm run storybook-build -o $(STORYBOOK_BUILD_DIR)
 
+.PHONY: storybook-test
+storybook-test: ## Test every story of the built Storybook: render, play function, accessibility
+	@echo "$(GREEN)==> Test the stories$(RESET)"
+	pnpm exec playwright install chromium
+	pnpm run storybook-test $(STORYBOOK_BUILD_DIR)
+
 .PHONY: build-image
 build-image:  ## Build Docker Image
 	@DOCKER_BUILDKIT=1 docker build .. -t $(IMAGE_NAME) -f Dockerfile --build-arg AURORA_VERSION=$(AURORA_VERSION)
