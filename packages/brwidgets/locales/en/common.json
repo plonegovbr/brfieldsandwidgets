@@ -1,0 +1,20 @@
+{
+  "brwidgets": {
+    "cep": {
+      "length": "The CEP must have the format 99999-999",
+      "invalid": "The CEP is not valid"
+    },
+    "cnpj": {
+      "length": "The CNPJ must have the format 99.999.999/9999-99",
+      "invalid": "The CNPJ is not valid"
+    },
+    "cpf": {
+      "length": "The CPF must have the format 999.999.999-99",
+      "invalid": "The CPF is not valid"
+    },
+    "telefone": {
+      "length": "The phone number must have the format (99) 9999-999 or (99) 99999-999",
+      "invalid": "The phone number is not valid"
+    }
+  }
+}

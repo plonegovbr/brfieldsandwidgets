@@ -9,10 +9,10 @@ myst:
 
 # Brazilian Fields and Widgets for Plone
 
-`plonegovbr.brfields` and `@plonegovbr/volto-brwidgets` give Plone fields and widgets for data used in Brazilian projects: CEP, CNPJ, CPF, states, and phone numbers.
+`plonegovbr.brfields`, `@plonegovbr/volto-brwidgets` and `@plonegovbr/aurora-brwidgets` give Plone fields and widgets for data used in Brazilian projects: CEP, CNPJ, CPF, states, and phone numbers.
 
 A content type declares a field such as `CPF` in its schema.
-Plone validates every value stored in it, and Volto edits it with a widget that formats the value as the editor types.
+Plone validates every value stored in it, and Volto or Plone Aurora edits it with a widget that formats the value as the editor types.
 
 ```python
 from plone.supermodel import model
@@ -33,7 +33,7 @@ This documentation was written with Claude Opus 5, following the [Plone document
 ## Where to start
 
 The packages are two add-ons, installed together.
-Install {doc}`the backend <how-to-guides/install>` first, then {doc}`the frontend <how-to-guides/install-the-frontend>`.
+Install {doc}`the backend <how-to-guides/install>` first, then the frontend: {doc}`Volto <how-to-guides/install-the-frontend>` or {doc}`Plone Aurora <how-to-guides/install-the-aurora-frontend>`.
 
 `````{grid} 1 1 2 2
 :gutter: 3
@@ -51,7 +51,7 @@ Start here if the packages are new to you.
 :link: how-to-guides/index
 :link-type: doc
 
-Install the packages, apply the demo profile, and add the fields to a content type.
+Install the packages, create the demo sites, and add the fields to a content type.
 +++
 Directions toward a result.
 ````

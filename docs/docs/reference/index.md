@@ -24,6 +24,7 @@ vocabularies
 rest-api
 profiles
 widgets
+aurora-widgets
 compatibility
 ```
 
@@ -57,7 +58,7 @@ How `plone.restapi` describes each field in a schema, and serializes its value.
 :link: profiles
 :link-type: doc
 
-The GenericSetup profiles the package ships, and what each one applies.
+The GenericSetup profiles of the package and of the demo project, and what each one applies.
 ````
 `````
 
@@ -73,10 +74,17 @@ The GenericSetup profiles the package ships, and what each one applies.
 The widgets, validators, and components the Volto add-on registers and exports.
 ````
 
+````{grid-item-card} Plone Aurora add-on
+:link: aurora-widgets
+:link-type: doc
+
+The widgets and components the Plone Aurora add-on registers and exports.
+````
+
 ````{grid-item-card} Storybook
 :link: https://plonegovbr.github.io/brfieldsandwidgets/storybook/
 
-Every widget the Volto add-on ships, rendered with its props.
+Every component of the Volto and Plone Aurora add-ons, rendered with its props.
 ````
 `````
 
@@ -89,6 +97,6 @@ Every widget the Volto add-on ships, rendered with its props.
 :link: compatibility
 :link-type: doc
 
-The Plone, Python, and Volto versions tested, the user interfaces, and the changelogs.
+The Plone, Python, Volto, and Plone Aurora versions tested, the user interfaces, and the changelogs.
 ````
 `````

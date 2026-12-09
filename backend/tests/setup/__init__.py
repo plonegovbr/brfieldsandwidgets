@@ -1,5 +1,5 @@
-"""Tests for installing and uninstalling plonegovbr.brfields."""
+"""Tests for installing the demo project."""
 
-DEFAULT_PROFILE = "plonegovbr.brfields:default"
-UNINSTALL_PROFILE = "plonegovbr.brfields:uninstall"
-DEMO_PROFILE = "plonegovbr.brfields:demo"
+DEFAULT_PROFILE = "demo:default"
+VOLTO_PROFILE = "demo:volto"
+AURORA_PROFILE = "demo:aurora"

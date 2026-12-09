@@ -48,7 +48,7 @@ make help
 
 The site is deployed to GitHub Pages at [plonegovbr.github.io/brfieldsandwidgets](https://plonegovbr.github.io/brfieldsandwidgets/) on every push to `main` that touches the documentation or the frontend.
 
-The documentation is published at the root, and Storybook under `/storybook/`, as one artifact — see `.github/workflows/tmp-docs-publish.yml`.
+The documentation is published at the root, and Storybook under `/storybook/`, as one artifact — see `.github/workflows/docs-publish.yml`.
 Both halves are rebuilt together on purpose: deploying one without the other would let the two drift apart.
 
 The repository's Pages source must be set to **GitHub Actions**, under **Settings > Pages**.

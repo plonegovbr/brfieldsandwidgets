@@ -1,81 +1,24 @@
-# plonegovbr.brfields 🚀
+# Brazilian Fields and Widgets for Plone: demo project
 
-Plone package implementing Dexterity fields for common data types used in Brazil.
+The `backend` component of this repository: `demo`, a Plone project to develop and try [`plonegovbr.brfields`](../packages/plonegovbr-brfields/).
+It is not published.
 
-## Features ✨
+`demo` installs the add-on, from `../packages/plonegovbr-brfields`, and has two profiles:
 
-This package provides the following Dexterity fields:
+- `demo:default` installs `plonegovbr.brfields`.
+- `demo:volto` adds the `DemoContent` type, with every Brazilian field, and imports the example content of the Volto site.
 
-- **CEP** (`plonegovbr.brfields.fields.CEP`): 🏠 A text field for validating and storing Brazilian postal codes (CEP) with basic format validation.
-- **CNPJ** (`plonegovbr.brfields.fields.CNPJ`): 🏢 A text field for validating and storing Brazilian company registration numbers (CNPJ) with value validation.
-- **CPF** (`plonegovbr.brfields.fields.CPF`): 🆔 A text field for validating and storing Brazilian individual taxpayer numbers (CPF) with value validation.
-- **Estados** (`plonegovbr.brfields.fields.Estados`): 📍 A choice field with a predefined vocabulary of Brazilian states, using `plonegovbr.vocabulary.estados` for validation.
-- **Telefone** (`plonegovbr.brfields.fields.Telefone`): 📞 A text field for validating and storing Brazilian phone numbers.
+`make create-site` creates the Plone site `volto`, for the Volto frontend in `../volto`.
 
-Additionally, the package provides the following named vocabulary:
+## Development
 
-- `plonegovbr.vocabulary.estados`: 📌 A predefined list of Brazilian states.
+From the root of the repository:
 
-## Compatibility ✅
+```shell
+make backend-install
+make backend-start
+```
 
-| | |
-|---|---|
-| Plone | 6.1 and 6.2 |
-| Python | 3.11 to 3.14 |
+The virtual environment is in `.venv`, at the root of the repository.
 
-## Installation 🛠️
-
-Add `plonegovbr.brfields` to the **dependencies** list under the `[project]` section of your project's `pyproject.toml`:
-
-````toml
-dependencies = [
-    "Products.CMFPlone",
-    "plonegovbr.brfields",
-]
-````
-
-Then install the dependencies as your project normally does, and install the **Brazilian Fields for Dexterity and Volto: Install** profile in your site.
-
-The [documentation](https://plonegovbr.github.io/brfieldsandwidgets/) has the full installation guide.
-
-## Usage 📖
-
-To use one of these fields in your content type, import the required field and include it in your schema definition.
-
-Example:
-
-````python
-from plone.supermodel import model
-from plonegovbr.brfields import _
-from plonegovbr.brfields.fields import CPF
-
-
-class IDemoContent(model.Schema):
-    """Demo content showcasing all available fields."""
-
-    cpf = CPF(
-        title=_("CPF"),
-        description=_("Enter the CPF number"),
-        required=True,
-    )
-````
-
-### Volto Support ⚡
-
-For Volto support, you need to add the package [`@plonegovbr/volto-brwidgets`](https://github.com/plonegovbr/brfieldsandwidgets/) to your Volto project. This package provides widgets to properly render the Brazilian-specific fields in the Volto UI.
-
-
-## Contributing 🤝
-
-Contributions are welcome! If you find any issues or want to suggest improvements, please check out:
-
-- [Source Code](https://github.com/plonegovbr/brfieldsandwidgets/) 💻
-- [Issue Tracker](https://github.com/plonegovbr/brfieldsandwidgets/issues) 🐛
-
-## License 📜
-
-This project is licensed under the **GPLv2**.
-
-## Credits & Acknowledgements 🙏
-
-This package was developed and maintained by the [PloneGov-BR](https://plone.org.br/gov) community ❤️.
+`make test` runs the tests of the add-on, in `../packages/plonegovbr-brfields/tests`, and those of the demo project, in `tests`.

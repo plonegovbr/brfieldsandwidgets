@@ -1,0 +1,65 @@
+{
+  "name": "@plonegovbr/brwidgets",
+  "version": "1.0.0-beta.1",
+  "description": "Formatting, validation and messages for Brazilian data (CEP, CNPJ, CPF and phone numbers), shared by the Volto and Plone Aurora widgets of plonegovbr.brfields.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "plone",
+    "volto",
+    "aurora",
+    "brazil",
+    "cep",
+    "cnpj",
+    "cpf"
+  ],
+  "author": "PloneGov-BR",
+  "homepage": "https://github.com/plonegovbr/brfieldsandwidgets#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plonegovbr/brfieldsandwidgets.git",
+    "directory": "packages/brwidgets"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "locales",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit",
+    "i18n:volto": "node scripts/sync-volto-po.mjs ../volto-brwidgets/locales",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@brazilian-utils/brazilian-utils": "^2.5.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.1.2"
+  }
+}

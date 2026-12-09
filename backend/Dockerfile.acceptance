@@ -5,9 +5,12 @@ FROM plone/server-builder:${PLONE_VERSION} AS builder
 WORKDIR /app
 
 
-# Add local code
-COPY scripts/ scripts/
-COPY . src
+# Built from the repository root: `docker build . -f backend/<Dockerfile>`.
+# The demo project goes to `src`, and the add-on to
+# `packages/plonegovbr-brfields`, where `../packages` in `mx.ini` finds it.
+COPY backend/scripts/ scripts/
+COPY backend src
+COPY packages/plonegovbr-brfields packages/plonegovbr-brfields
 
 # Install local requirements and pre-compile mo files
 RUN <<EOT
@@ -29,8 +32,8 @@ LABEL maintainer="PloneGov-BR <gov@plone.org.br>" \
       org.label-schema.description="Brazilian Fields and Widgets for Plone backend acceptance image." \
       org.label-schema.vendor="PloneGov-BR"
 
-ENV CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,plonegovbr.brfields"
-ENV APPLY_PROFILES="plonegovbr.brfields:default"
+ENV CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,demo"
+ENV APPLY_PROFILES="demo:default"
 
 # Copy /app from builder
 COPY --from=builder /app /app

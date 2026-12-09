@@ -12,9 +12,9 @@ import re
 from packaging.version import Version
 
 
-# The version comes from the backend package, read from its source rather than
+# The version comes from the Python package, read from its source rather than
 # imported, so building the documentation does not install Plone.
-_init = Path(__file__).parents[2] / "backend/src/plonegovbr/brfields/__init__.py"
+_init = Path(__file__).parents[2] / "packages/plonegovbr-brfields/src/plonegovbr/brfields/__init__.py"
 __version__ = re.search(r'__version__ = "([^"]+)"', _init.read_text()).group(1)
 
 # -- Project information -----------------------------------------------------

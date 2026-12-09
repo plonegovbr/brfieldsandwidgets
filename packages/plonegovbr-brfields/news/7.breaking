@@ -1,0 +1,1 @@
+Remove the `demo` profile and the `DemoContent` type, which only served to try the fields. They move to the demo project of the repository, which is not published. @ericof

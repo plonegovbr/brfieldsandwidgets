@@ -1,10 +1,10 @@
 from . import DEMO_PROFILE
 from . import PAYLOAD
 from . import PORTAL_TYPE
+from demo.content.demo import DemoContent
+from demo.content.demo import IDemoContent
 from plone import api
 from plone.dexterity.fti import DexterityFTI
-from plonegovbr.brfields.content.demo import DemoContent
-from plonegovbr.brfields.content.demo import IDemoContent
 from plonegovbr.brfields.fields.cep import ICEP
 from plonegovbr.brfields.fields.cnpj import ICNPJ
 from plonegovbr.brfields.fields.cpf import ICPF
@@ -54,8 +54,8 @@ class TestDemoContentFTI:
         "attr,expected",
         [
             ("title", "DemoContent"),
-            ("klass", "plonegovbr.brfields.content.demo.DemoContent"),
-            ("schema", "plonegovbr.brfields.content.demo.IDemoContent"),
+            ("klass", "demo.content.demo.DemoContent"),
+            ("schema", "demo.content.demo.IDemoContent"),
             ("global_allow", True),
             ("allow_discussion", False),
             ("add_permission", "cmf.AddPortalContent"),

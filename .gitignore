@@ -5,3 +5,8 @@ node_modules
 .pytest_cache
 .ruff_cache
 *.mo
+# The Python virtual environment of the backend and the add-on
+/.venv/
+
+# The composed Storybook of make storybook-build
+/.storybook-build

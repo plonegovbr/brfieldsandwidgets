@@ -1,0 +1,57 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Plone\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-04-06T16:01:32.969Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
+"Language: \n"
+"Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Language-Code: pt_BR\n"
+"Language-Name: Português do Brasil\n"
+"Preferred-Encodings: utf-8\n"
+"Domain: volto\n"
+
+#. Default: "The CEP is not valid"
+#: helpers/MessageLabels
+msgid "brwidgets.cep.invalid"
+msgstr "O CEP informado não é válido"
+
+#. Default: "The CEP must have the format 99999-999"
+#: helpers/MessageLabels
+msgid "brwidgets.cep.length"
+msgstr "O CEP deve ser no formato 99999-999"
+
+#. Default: "The CNPJ is not valid"
+#: helpers/MessageLabels
+msgid "brwidgets.cnpj.invalid"
+msgstr "O CNPJ informado não é válido"
+
+#. Default: "The CNPJ must have the format 99.999.999/9999-99"
+#: helpers/MessageLabels
+msgid "brwidgets.cnpj.length"
+msgstr "O CNPJ deve ser no formato 99.999.999/9999-99"
+
+#. Default: "The CPF is not valid"
+#: helpers/MessageLabels
+msgid "brwidgets.cpf.invalid"
+msgstr "O CPF informado não é válido"
+
+#. Default: "The CPF must have the format 999.999.999-99"
+#: helpers/MessageLabels
+msgid "brwidgets.cpf.length"
+msgstr "O CPF deve ser no formato 999.999.999-99"
+
+#. Default: "The phone number is not valid"
+#: helpers/MessageLabels
+msgid "brwidgets.telefone.invalid"
+msgstr "O telefone informado não é válido"
+
+#. Default: "The phone number must have the format (99) 9999-999 or (99) 99999-999"
+#: helpers/MessageLabels
+msgid "brwidgets.telefone.length"
+msgstr "O telefone deve ser no formato (99) 9999-999 ou (99) 99999-999"

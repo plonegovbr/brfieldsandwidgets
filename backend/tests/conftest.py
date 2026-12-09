@@ -1,7 +1,7 @@
 from collections.abc import Generator
-from plonegovbr.brfields.testing import ACCEPTANCE_TESTING
-from plonegovbr.brfields.testing import FUNCTIONAL_TESTING
-from plonegovbr.brfields.testing import INTEGRATION_TESTING
+from demo.testing import ACCEPTANCE_TESTING
+from demo.testing import FUNCTIONAL_TESTING
+from demo.testing import INTEGRATION_TESTING
 from pytest_plone import fixtures_factory
 
 import pytest
@@ -23,10 +23,10 @@ globals().update(
 def no_importer_commits() -> Generator[None]:
     """Keep plone.exportimport from committing while importing example content.
 
-    The demo profile imports its content with plone.exportimport, which commits
+    The volto profile imports its content with plone.exportimport, which commits
     every few objects by default. A commit inside a test layer persists the
     import for every test that follows, so the demo content type and content
-    would leak into tests that never applied the demo profile.
+    would leak into tests that never applied the volto profile.
     """
     from plone.exportimport.importers.base import BaseImporter
 

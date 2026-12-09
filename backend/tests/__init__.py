@@ -1,1 +1,1 @@
-"""Tests for plonegovbr.brfields."""
+"""Tests for the demo project."""
