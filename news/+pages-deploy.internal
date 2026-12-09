@@ -1,0 +1,1 @@
+Split the GitHub Pages deployment into an upload job and a deploy job, so the deployment finds the one site artifact, also when a failed deployment is re-run. @ericof

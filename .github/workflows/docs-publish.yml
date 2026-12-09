@@ -11,6 +11,15 @@ name: Documentation Deploy
 # storybook.yml.
 #
 # Requires the repository's Pages source to be set to "GitHub Actions".
+#
+# The upload and the deployment are separate jobs, as in GitHub's own Pages
+# workflows. actions/deploy-pages looks the `github-pages` artifact up among
+# all the artifacts of the run, and fails when it finds none or more than one:
+# - in the same job, a lookup right after the upload can miss the new
+#   artifact;
+# - re-running a failed deployment would upload a second `github-pages` next
+#   to the first. With two jobs, "Re-run failed jobs" runs the deploy job
+#   alone, against the one artifact the upload job made.
 
 on:
   workflow_call:
@@ -24,16 +33,11 @@ on:
 
 jobs:
 
-  deploy:
-    name: "Deploy to GitHub Pages"
+  upload:
+    name: "Assemble the site"
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Download docs artifact
         uses: actions/download-artifact@v8
@@ -52,6 +56,18 @@ jobs:
         with:
           path: site
 
+  deploy:
+    name: "Deploy to GitHub Pages"
+    needs:
+      - upload
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
