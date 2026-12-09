@@ -1,1 +1,0 @@
-Move the add-on to `packages/volto-brwidgets`, outside the Volto app that develops it, and run its tests, lint and Storybook from there. @ericof

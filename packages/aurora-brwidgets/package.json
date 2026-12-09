@@ -1,6 +1,6 @@
 {
   "name": "@plonegovbr/aurora-brwidgets",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "description": "Plone Aurora widgets for the Brazilian fields of plonegovbr.brfields: CEP, CNPJ, CPF and phone numbers.",
   "license": "MIT",
   "type": "module",

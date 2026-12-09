@@ -2,6 +2,18 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0b2 (2026-12-09)
+
+
+### Breaking changes:
+
+- Remove the `demo` profile and the `DemoContent` type, which only served to try the fields. They move to the demo project of the repository, which is not published. @ericof [#7](https://github.com/plonegovbr/brfieldsandwidgets/issues/7)
+
+
+### Internal:
+
+- Update the package keywords: add Widgets, Brazil, CPF, CNPJ, and CEP, and drop Python. @ericof 
+
 ## 1.0.0b1 (2026-10-23)
 
 

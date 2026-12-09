@@ -2,6 +2,24 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0-beta.2 (2026-12-09)
+
+
+### Feature
+
+- Translate the validation messages, in English and Brazilian Portuguese, from the catalogs of the new `@plonegovbr/brwidgets` package, which now holds the formatting and the validators shared with the Plone Aurora widgets. The messages have new ids, such as `brwidgets.cep.invalid`, and English default messages. @ericof [#7](https://github.com/plonegovbr/brfieldsandwidgets/issues/7)
+
+
+### Internal
+
+- Move the add-on to `packages/volto-brwidgets`, outside the Volto app that develops it, and run its tests, lint and Storybook from there. @ericof [#7](https://github.com/plonegovbr/brfieldsandwidgets/issues/7)
+- Update the package keywords, in the same order as the Plone Aurora add-on: add cep, cnpj, and cpf. @ericof 
+
+
+### Documentation
+
+- Add the Storybook stories of `MaskedInputWidget`, the input every widget is built on. @ericof [#7](https://github.com/plonegovbr/brfieldsandwidgets/issues/7)
+
 ## 1.0.0-beta.1 (2026-10-23)
 
 

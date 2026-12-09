@@ -1,1 +1,0 @@
-Add the Plone Aurora widgets of the Brazilian fields: CEP, CNPJ, CPF and phone numbers, with the validators and translations of `@plonegovbr/brwidgets`, and a Storybook story for every component. @ericof

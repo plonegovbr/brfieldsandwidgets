@@ -1,1 +1,0 @@
-Publish the four packages from GitHub Actions with trusted publishing (OIDC): publishing a GitHub release starts the `Release` workflow, which builds `plonegovbr.brfields` and uploads it to PyPI, and packs the three Node packages in their app workspace and publishes them to npm, `@plonegovbr/brwidgets` first. The repository stores no registry token. @ericof

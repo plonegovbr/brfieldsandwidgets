@@ -1,1 +1,0 @@
-Initial release: formatting, validators and translated messages for CEP, CNPJ, CPF and phone numbers, shared by the Volto and Plone Aurora widgets. Its default export registers the validators, so Plone Aurora loads it as an add-on, with the translations in `locales/`. @ericof

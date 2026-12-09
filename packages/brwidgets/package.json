@@ -1,6 +1,6 @@
 {
   "name": "@plonegovbr/brwidgets",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "description": "Formatting, validation and messages for Brazilian data (CEP, CNPJ, CPF and phone numbers), shared by the Volto and Plone Aurora widgets of plonegovbr.brfields.",
   "license": "MIT",
   "type": "module",
