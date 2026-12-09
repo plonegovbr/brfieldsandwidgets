@@ -6,13 +6,15 @@
   "type": "module",
   "main": "index.ts",
   "keywords": [
-    "aurora",
     "plone",
+    "aurora",
+    "aurora-addon",
+    "aurora-widgets",
+    "react",
     "brazil",
     "cep",
     "cnpj",
-    "cpf",
-    "react"
+    "cpf"
   ],
   "author": "PloneGov-BR",
   "homepage": "https://github.com/plonegovbr/brfieldsandwidgets#readme",

@@ -13,7 +13,11 @@ keywords = [
     "Dexterity",
     "eGov",
     "Plone",
-    "Python",
+    "Widgets",
+    "Brazil",
+    "CPF",
+    "CNPJ",
+    "CEP",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",

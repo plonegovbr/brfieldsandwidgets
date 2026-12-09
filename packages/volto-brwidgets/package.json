@@ -5,12 +5,15 @@
   "main": "src/index.ts",
   "license": "MIT",
   "keywords": [
-    "volto-widgets",
-    "volto-addon",
-    "volto",
-    "brazil",
     "plone",
-    "react"
+    "volto",
+    "volto-addon",
+    "volto-widgets",
+    "react",
+    "brazil",
+    "cep",
+    "cnpj",
+    "cpf"
   ],
   "author": "PloneGov-BR",
   "homepage": "https://github.com/plonegovbr/brfieldsandwidgets#readme",
