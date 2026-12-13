@@ -7,24 +7,27 @@ version = "version.txt"
 version_format = "semver"
 container_images_prefix = "ghcr.io/plonegovbr/brfieldsandwidgets"
 compose = ["docker-compose.yml"]
+description = "Dexterity fields and Volto and Plone Aurora widgets for Brazilian data: CEP, CNPJ, CPF and phone numbers."
+documentation_url = "https://plonegovbr.github.io/brfieldsandwidgets/"
+keywords = ["plone", "volto", "aurora", "aurora-addon", "brazil", "cep", "cnpj", "cpf"]
 
 [repository.towncrier]
 section = "Project"
 settings = "towncrier.toml"
 
-[[component]]
+[[app]]
 name = "backend"
 type = "python-plone"
 path = "backend"
 changelog_package = "plonegovbr.brfields"
 
-[[component]]
+[[app]]
 name = "volto"
 type = "node-volto"
 path = "volto"
 changelog_package = "@plonegovbr/volto-brwidgets"
 
-[[component]]
+[[app]]
 name = "aurora"
 type = "node-aurora"
 path = "aurora"
@@ -37,7 +40,7 @@ path = "packages/plonegovbr-brfields"
 code_path = "src/plonegovbr/brfields"
 changelog = "packages/plonegovbr-brfields/CHANGELOG.md"
 towncrier.settings = "packages/plonegovbr-brfields/pyproject.toml"
-components = ["backend"]
+apps = ["backend"]
 
 [package.publishing]
 # Use trusted publishing for this package
@@ -50,7 +53,7 @@ path = "packages/volto-brwidgets"
 code_path = "src"
 changelog = "packages/volto-brwidgets/CHANGELOG.md"
 towncrier.settings = "packages/volto-brwidgets/towncrier.toml"
-components = ["volto"]
+apps = ["volto"]
 
 [package.publishing]
 # Use trusted publishing for this package
@@ -63,7 +66,7 @@ path = "packages/aurora-brwidgets"
 code_path = "."
 changelog = "packages/aurora-brwidgets/CHANGELOG.md"
 towncrier.settings = "packages/aurora-brwidgets/towncrier.toml"
-components = ["aurora"]
+apps = ["aurora"]
 
 [package.publishing]
 # Use trusted publishing for this package
@@ -78,7 +81,7 @@ path = "packages/brwidgets"
 code_path = "src"
 changelog = "packages/brwidgets/CHANGELOG.md"
 towncrier.settings = "packages/brwidgets/towncrier.toml"
-components = ["volto", "aurora"]
+apps = ["volto", "aurora"]
 
 [package.publishing]
 # Use trusted publishing for this package
