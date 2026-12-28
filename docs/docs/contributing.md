@@ -166,7 +166,10 @@ Each package needs a trusted publisher on its registry with these values:
 | Workflow | `release.yml` |
 | Environment | `release` |
 
-npm checks the publisher against `release.yml` even for the packages that `release-npm.yml` publishes.
+npm checks the publisher against `release.yml`, which publishes the packages that `release-build-node.yml` builds.
+
+The workflow builds all the packages first, then publishes them from one job.
+A maintainer approves the release once, in the `release` environment, after every package is built.
 
 If publishing fails, run the `Release` workflow by hand from `main`, with the release's tag.
 It skips the versions already on a registry.
