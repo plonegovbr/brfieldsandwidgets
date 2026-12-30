@@ -19,7 +19,6 @@ settings = "towncrier.toml"
 name = "backend"
 type = "python-plone"
 path = "backend"
-changelog_package = "plonegovbr.brfields"
 
 [[app]]
 name = "volto"
@@ -31,7 +30,6 @@ changelog_package = "@plonegovbr/volto-brwidgets"
 name = "aurora"
 type = "node-aurora"
 path = "aurora"
-changelog_package = "@plonegovbr/aurora-brwidgets"
 
 [[package]]
 type = "python-plone"
